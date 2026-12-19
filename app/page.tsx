@@ -28,6 +28,7 @@ import Image from "next/image"
 import Script from "next/script"
 
 const credlyBadges = [
+  { id: "1d7ada6c-3688-4609-88e1-b54399fcf78c", name: "AWS Certified Cloud Practitioner" },
   { id: "f44e2ed2-57f0-45df-8e94-340210e5411a", name: "Introduction to Cybersecurity" },
   { id: "dc843dfa-c7bd-4772-96d6-a82d1c7a1731", name: "Ethical Hacker" },
   { id: "660f29f2-dbea-4944-8c33-89d6762b18d6", name: "ISC2 Candidate" },
@@ -106,7 +107,7 @@ export default function Portfolio() {
       title: "Analista de Ciberseguridad",
       company: "Universidad Nacional del Nordeste",
       location: "Corrientes, Argentina",
-      period: "Jul. 2025 – Actualidad",
+      period: "Jul 2025 – Actualidad",
       description:
         "Gestión de riesgos, políticas y medidas técnicas para proteger sistemas e información institucional.",
     },
@@ -122,7 +123,7 @@ export default function Portfolio() {
       title: "Técnico en Hardware y Software",
       company: "Trabajo Independiente",
       location: "Autónomo / Freelance",
-      period: "2020 - 2024",
+      period: "2020 – 2024",
       description:
         "Diagnóstico y reparación de hardware. Instalación, configuración y mantenimiento de sistemas operativos y software.",
     },
@@ -130,7 +131,7 @@ export default function Portfolio() {
       title: "Educación",
       company: "Universidad de la Cuenca del Plata (UCP)",
       location: "Corrientes, Argentina",
-      period: "2022 - Actualidad",
+      period: "2022 – Actualidad",
       description:
         "Ingeniería en Sistemas. Recibido como Analista en Sistemas de Información en 2024.",
       extra: true,
@@ -159,7 +160,7 @@ export default function Portfolio() {
           }}
         />
         {/* Matrix-like falling characters */}
-        <div className="absolute inset-0 overflow-hidden opacity-10">
+        <div className="absolute inset-0 overflow-hidden opacity-10" aria-hidden="true">
           {Array.from({ length: 20 }).map((_, i) => (
             <motion.div
               key={i}
@@ -208,7 +209,7 @@ export default function Portfolio() {
 
             {/* Desktop Navigation */}
             <div className="hidden md:flex space-x-6">
-              {["Acerca de mí", "Habilidades", "Experiencia", "Proyectos"].map((item) => (
+              {["Acerca de mí", "Habilidades", "Experiencia", "Proyectos", "Contacto"].map((item) => (
                 <motion.a
                   key={item}
                   href={`#${item.toLowerCase().replace(/\s+/g, "-").replace("ó", "o").replace("í", "i")}`}
@@ -222,7 +223,11 @@ export default function Portfolio() {
             </div>
 
             {/* Mobile Menu Button */}
-            <button className="md:hidden p-2 text-green-400" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
+            <button
+              className="md:hidden p-2 text-green-400"
+              aria-label={isMobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
+              aria-expanded={isMobileMenuOpen}
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
               {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>
           </div>
@@ -236,7 +241,7 @@ export default function Portfolio() {
               exit={{ opacity: 0, height: 0 }}
             >
               <div className="flex flex-col space-y-4 pt-4">
-                {["Acerca de mí", "Habilidades", "Experiencia", "Proyectos"].map((item) => (
+                {["Acerca de mí", "Habilidades", "Experiencia", "Proyectos", "Contacto"].map((item) => (
                   <a
                     key={item}
                     href={`#${item.toLowerCase().replace(/\s+/g, "-").replace("ó", "o").replace("í", "i")}`}
@@ -288,7 +293,7 @@ export default function Portfolio() {
             >
               <div className="mb-2">{">"} Analista en Sistemas</div>
               <div className="mb-2">{">"} DevOpSec</div>
-              <div className="mb-2">{">"} Analista Soc</div>
+              <div className="mb-2">{">"} Analista SOC</div>
               <div className="text-green-300">{">"} Analista de Ciberseguridad</div>
             </motion.div>
 
@@ -339,6 +344,7 @@ export default function Portfolio() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={label}
                   className="p-3 border border-green-400/30 rounded-lg hover:border-green-400 hover:bg-green-400/10 transition-all duration-300"
                   whileHover={{ scale: 1.1, rotate: 5 }}
                   whileTap={{ scale: 0.95 }}
@@ -536,7 +542,11 @@ export default function Portfolio() {
                     <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
                       <div>
                         <CardTitle className="text-green-400 flex items-center text-lg sm:text-xl">
-                          <Briefcase className="mr-2 h-5 w-5" />
+                          {exp.extra ? (
+                            <GraduationCap className="mr-2 h-5 w-5" />
+                          ) : (
+                            <Briefcase className="mr-2 h-5 w-5" />
+                          )}
                           {exp.title}
                         </CardTitle>
                         <CardDescription className="text-gray-300 mt-1 text-sm sm:text-base">
@@ -588,16 +598,16 @@ export default function Portfolio() {
                       Losas Basquet
                     </CardTitle>
                     <CardDescription className="text-gray-300 mt-1 text-sm sm:text-base">
-                      Plataforma Institucional & Gestion Deportiva
+                      Plataforma Institucional & Gestión Deportiva
                     </CardDescription>
                   </div>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <p className="text-gray-300 text-sm sm:text-base">
-                    Desarrollo a medida para un equipo de basquetbol en Andorra, enfocado en eficiencia y escalabilidad. Solucion web disenada para centralizar la presencia digital del club. Se priorizo una arquitectura ligera y profesional, preparada para una futura fase de expansion que incluira un modulo de pagos automatizados para socios.
+                    Desarrollo a medida para un equipo de básquetbol en Andorra, enfocado en eficiencia y escalabilidad. Solución web diseñada para centralizar la presencia digital del club. Se priorizó una arquitectura ligera y profesional, preparada para una futura fase de expansión que incluirá un módulo de pagos automatizados para socios.
                   </p>
                   <div>
-                    <h4 className="text-green-400 font-semibold mb-2 text-sm">Stack Tecnologico:</h4>
+                    <h4 className="text-green-400 font-semibold mb-2 text-sm">Stack Tecnológico:</h4>
                     <div className="flex flex-wrap gap-2">
                       <Badge variant="outline" className="border-green-400/50 text-green-400 text-xs">
                         React (Vite)
@@ -648,16 +658,16 @@ export default function Portfolio() {
                       Partido YA
                     </CardTitle>
                     <CardDescription className="text-gray-300 mt-1 text-sm sm:text-base">
-                      Sistema de Gestion de Complejos Deportivos
+                      Sistema de Gestión de Complejos Deportivos
                     </CardDescription>
                   </div>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <p className="text-gray-300 text-sm sm:text-base">
-                    Plataforma integral para la reserva de canchas y control de inventario en tiempo real. Aplicacion disenada para digitalizar la operacion de complejos deportivos. Permite a los usuarios visualizar la disponibilidad de canchas en tiempo real y realizar alquileres, mientras que los administradores pueden gestionar el stock de productos y servicios.
+                    Plataforma integral para la reserva de canchas y control de inventario en tiempo real. Aplicación diseñada para digitalizar la operación de complejos deportivos. Permite a los usuarios visualizar la disponibilidad de canchas en tiempo real y realizar alquileres, mientras que los administradores pueden gestionar el stock de productos y servicios.
                   </p>
                   <div>
-                    <h4 className="text-green-400 font-semibold mb-2 text-sm">Stack Tecnologico:</h4>
+                    <h4 className="text-green-400 font-semibold mb-2 text-sm">Stack Tecnológico:</h4>
                     <div className="flex flex-wrap gap-2">
                       <Badge variant="outline" className="border-green-400/50 text-green-400 text-xs">
                         Next.js
@@ -726,19 +736,19 @@ export default function Portfolio() {
                       FortiGate Operator
                     </CardTitle>
                     <CardDescription className="text-gray-300 mt-1 text-sm sm:text-base">
-                      Documentacion y Traduccion Tecnica
+                      Documentación y Traducción Técnica
                     </CardDescription>
                   </div>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <p className="text-gray-300 text-sm sm:text-base">
-                    Traduccion integral y sintesis tecnica del curso oficial para la gestion de Firewalls de Proxima Generacion (NGFW). Con el objetivo de profundizar en la administracion de seguridad perimetral, realice la traduccion completa del ingles al espanol y la documentacion tecnica de la interfaz grafica (GUI) de FortiGate.
+                    Traducción integral y síntesis técnica del curso oficial para la gestión de Firewalls de Próxima Generación (NGFW). Con el objetivo de profundizar en la administración de seguridad perimetral, realicé la traducción completa del inglés al español y la documentación técnica de la interfaz gráfica (GUI) de FortiGate.
                   </p>
                   <div>
                     <h4 className="text-green-400 font-semibold mb-2 text-sm">Capacidades demostradas:</h4>
                     <div className="flex flex-wrap gap-2">
                       <Badge variant="outline" className="border-green-400/50 text-green-400 text-xs">
-                        Politicas de Firewall
+                        Políticas de Firewall
                       </Badge>
                       <Badge variant="outline" className="border-green-400/50 text-green-400 text-xs">
                         Perfiles de Seguridad
@@ -750,14 +760,14 @@ export default function Portfolio() {
                         VPNs
                       </Badge>
                       <Badge variant="outline" className="border-green-400/50 text-green-400 text-xs">
-                        Analisis de Logs
+                        Análisis de Logs
                       </Badge>
                     </div>
                   </div>
                   <div>
                     <h4 className="text-green-400 font-semibold mb-2 text-sm">Valor Agregado:</h4>
                     <p className="text-gray-400 text-xs sm:text-sm">
-                      Creacion de un recurso educativo accesible para la comunidad hispanohablante, facilitando el aprendizaje sobre la implementacion de soluciones Fortinet.
+                      Creación de un recurso educativo accesible para la comunidad hispanohablante, facilitando el aprendizaje sobre la implementación de soluciones Fortinet.
                     </p>
                   </div>
                   <div className="flex flex-wrap gap-4 pt-2">
@@ -789,18 +799,18 @@ export default function Portfolio() {
                       Ciberseguridad & Impacto Social
                     </CardTitle>
                     <CardDescription className="text-gray-300 mt-1 text-sm sm:text-base">
-                      Programa de Formacion en Ciberseguridad (UNNE)
+                      Programa de Formación en Ciberseguridad (UNNE)
                     </CardDescription>
                   </div>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <p className="text-gray-300 text-sm sm:text-base">
-                    Co-creacion de un programa educativo dividido en dos niveles, disenado para capacitar a la comunidad en la prevencion de amenazas digitales y buenas practicas de seguridad informatica. El contenido fue estructurado para ser accesible, gratuito y de alta calidad pedagogica.
+                    Co-creación de un programa educativo dividido en dos niveles, diseñado para capacitar a la comunidad en la prevención de amenazas digitales y buenas prácticas de seguridad informática. El contenido fue estructurado para ser accesible, gratuito y de alta calidad pedagógica.
                   </p>
                   <div>
-                    <h4 className="text-green-400 font-semibold mb-2 text-sm">Nivel Basico:</h4>
+                    <h4 className="text-green-400 font-semibold mb-2 text-sm">Nivel Básico:</h4>
                     <p className="text-gray-400 text-xs sm:text-sm mb-2">
-                      Introduccion a la higiene digital, gestion de contrasenas, identificacion de Phishing y proteccion de datos personales.
+                      Introducción a la higiene digital, gestión de contraseñas, identificación de Phishing y protección de datos personales.
                     </p>
                     <div className="flex flex-wrap gap-2 mb-3">
                       <Badge variant="outline" className="border-green-400/50 text-green-400 text-xs">
@@ -810,14 +820,14 @@ export default function Portfolio() {
                         Phishing
                       </Badge>
                       <Badge variant="outline" className="border-green-400/50 text-green-400 text-xs">
-                        Proteccion de Datos
+                        Protección de Datos
                       </Badge>
                     </div>
                   </div>
                   <div>
                     <h4 className="text-green-400 font-semibold mb-2 text-sm">Nivel Avanzado:</h4>
                     <p className="text-gray-400 text-xs sm:text-sm mb-2">
-                      Profundizacion en arquitecturas de red seguras, respuesta ante incidentes, analisis de vulnerabilidades y normativas de seguridad.
+                      Profundización en arquitecturas de red seguras, respuesta ante incidentes, análisis de vulnerabilidades y normativas de seguridad.
                     </p>
                     <div className="flex flex-wrap gap-2">
                       <Badge variant="outline" className="border-green-400/50 text-green-400 text-xs">
@@ -834,7 +844,7 @@ export default function Portfolio() {
                   <div>
                     <h4 className="text-green-400 font-semibold mb-2 text-sm">Impacto:</h4>
                     <p className="text-gray-400 text-xs sm:text-sm">
-                      Un recurso de acceso libre que fortalece la cultura de la seguridad en el ambito academico y civil.
+                      Un recurso de acceso libre que fortalece la cultura de la seguridad en el ámbito académico y civil.
                     </p>
                   </div>
                   <div className="flex flex-wrap gap-4 pt-2">
@@ -881,10 +891,10 @@ export default function Portfolio() {
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <p className="text-gray-300 text-sm sm:text-base">
-                    Implementacion de una solucion centralizada para la gestion de eventos de seguridad y cumplimiento. Configuracion y despliegue completo de un servidor Wazuh para el monitoreo de endpoints, con instalacion y vinculacion de agentes en multiples ordenadores.
+                    Implementación de una solución centralizada para la gestión de eventos de seguridad y cumplimiento. Configuración y despliegue completo de un servidor Wazuh para el monitoreo de endpoints, con instalación y vinculación de agentes en múltiples ordenadores.
                   </p>
                   <div>
-                    <h4 className="text-green-400 font-semibold mb-2 text-sm">Capacidades Tecnicas:</h4>
+                    <h4 className="text-green-400 font-semibold mb-2 text-sm">Capacidades Técnicas:</h4>
                     <div className="flex flex-wrap gap-2">
                       <Badge variant="outline" className="border-green-400/50 text-green-400 text-xs">
                         Hardening de Servidor
@@ -899,17 +909,17 @@ export default function Portfolio() {
                         FIM
                       </Badge>
                       <Badge variant="outline" className="border-green-400/50 text-green-400 text-xs">
-                        Deteccion de Vulnerabilidades
+                        Detección de Vulnerabilidades
                       </Badge>
                       <Badge variant="outline" className="border-green-400/50 text-green-400 text-xs">
-                        Politicas de Seguridad
+                        Políticas de Seguridad
                       </Badge>
                     </div>
                   </div>
                   <div>
                     <h4 className="text-green-400 font-semibold mb-2 text-sm">Funcionalidades:</h4>
                     <p className="text-gray-400 text-xs sm:text-sm">
-                      Recoleccion centralizada de logs, deteccion de vulnerabilidades, monitoreo de integridad de archivos (FIM) y respuesta ante incidentes detectados por el sistema.
+                      Recolección centralizada de logs, detección de vulnerabilidades, monitoreo de integridad de archivos (FIM) y respuesta ante incidentes detectados por el sistema.
                     </p>
                   </div>
                   <div className="flex flex-wrap gap-4 pt-2">
@@ -920,7 +930,7 @@ export default function Portfolio() {
                       className="inline-flex items-center text-green-400 hover:text-green-300 transition-colors text-sm"
                       whileHover={{ x: 5 }}
                     >
-                      Documentacion Wazuh <ExternalLink className="ml-2 h-4 w-4" />
+                      Documentación Wazuh <ExternalLink className="ml-2 h-4 w-4" />
                     </motion.a>
                   </div>
                 </CardContent>
@@ -947,10 +957,10 @@ export default function Portfolio() {
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <p className="text-gray-300 text-sm sm:text-base">
-                    Desarrollo y despliegue de una arquitectura distribuida para la emision y verificacion de credenciales academicas inmutables. Como arquitecto y desarrollador del sistema, disene e implemente un entorno basado en el modelo de Self-Sovereign Identity (SSI).
+                    Desarrollo y despliegue de una arquitectura distribuida para la emisión y verificación de credenciales académicas inmutables. Como arquitecto y desarrollador del sistema, diseñé e implementé un entorno basado en el modelo de Self-Sovereign Identity (SSI).
                   </p>
                   <div>
-                    <h4 className="text-green-400 font-semibold mb-2 text-sm">Implementacion Tecnica:</h4>
+                    <h4 className="text-green-400 font-semibold mb-2 text-sm">Implementación Técnica:</h4>
                     <div className="flex flex-wrap gap-2">
                       <Badge variant="outline" className="border-green-400/50 text-green-400 text-xs">
                         Ed25519
@@ -970,7 +980,7 @@ export default function Portfolio() {
                     </div>
                   </div>
                   <div>
-                    <h4 className="text-green-400 font-semibold mb-2 text-sm">Orquestacion & DevOps:</h4>
+                    <h4 className="text-green-400 font-semibold mb-2 text-sm">Orquestación & DevOps:</h4>
                     <div className="flex flex-wrap gap-2">
                       <Badge variant="outline" className="border-blue-400/50 text-blue-400 text-xs">
                         Docker Compose
@@ -984,7 +994,7 @@ export default function Portfolio() {
                     </div>
                   </div>
                   <div>
-                    <h4 className="text-green-400 font-semibold mb-2 text-sm">Stack Tecnologico:</h4>
+                    <h4 className="text-green-400 font-semibold mb-2 text-sm">Stack Tecnológico:</h4>
                     <div className="flex flex-wrap gap-2">
                       <Badge variant="outline" className="border-green-400/50 text-green-400 text-xs">
                         TypeScript
@@ -1116,7 +1126,7 @@ export default function Portfolio() {
             whileInView={{ opacity: 1 }}
             transition={{ duration: 0.6 }}
           >
-            © 2025 Santiago Suarez.
+            © 2026 Santiago Suarez.
           </motion.p>
         </div>
       </footer>
