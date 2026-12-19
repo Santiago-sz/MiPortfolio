@@ -103,20 +103,28 @@ export default function Portfolio() {
 
   const experience = [
     {
-      title: "Analista de Ciberseguridad",
-      company: "Universidad Nacional del Nordeste",
+      title: "Analista de Ciberseguridad / SOC Specialist",
+      company: "Universidad Nacional del Nordeste (UNNE)",
       location: "Corrientes, Argentina",
-      period: "Jul 2025 – Actualidad",
+      period: "Jul 2025 – Sep 2026",
       description:
-        "Gestión de riesgos, políticas y medidas técnicas para proteger sistemas e información institucional.",
+        "Integré el equipo del SOC, alineando controles y procedimientos operativos con ISO 27001. Diseñé planes de remediación automatizados, supervisé la integridad de backups y monitoreé activos críticos con dashboards en Pila ELK y Wazuh.",
     },
     {
-      title: "Project Manager",
+      title: "Pasante DevOps",
+      company: "ZConsulting S.R.L.",
+      location: "Corrientes, Argentina",
+      period: "Mar 2026 – Ago 2026",
+      description:
+        "Administré infraestructura IT en Linux y Windows Server. Desplegué y orquesté aplicaciones con Docker, gestioné entornos de virtualización y administré recursos en la nube con Terraform.",
+    },
+    {
+      title: "Project Manager Jr.",
       company: "Quadracode",
       location: "Corrientes, Argentina",
-      period: "Ene 2025 – Nov 2025",
+      period: "Feb 2025 – Nov 2025",
       description:
-        "Lidero proyectos de desarrollo de software a medida, coordinando equipos multidisciplinarios y aplicando metodologías ágiles (Scrum/Kanban).",
+        "Lideré proyectos de desarrollo de software a medida como nexo técnico del equipo, relevando requerimientos funcionales y aplicando metodologías ágiles (Scrum/Kanban).",
     },
     {
       title: "Técnico en Hardware y Software",
@@ -533,6 +541,7 @@ export default function Portfolio() {
             {experience.map((exp, index) => (
               <motion.div
                 key={index}
+                className={exp.extra ? "md:col-span-2" : undefined}
                 initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.6, delay: index * 0.2 }}
