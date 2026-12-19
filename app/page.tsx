@@ -29,15 +29,14 @@ import Script from "next/script"
 
 const credlyBadges = [
   { id: "1d7ada6c-3688-4609-88e1-b54399fcf78c", name: "AWS Certified Cloud Practitioner" },
-  { id: "f44e2ed2-57f0-45df-8e94-340210e5411a", name: "Introduction to Cybersecurity" },
-  { id: "dc843dfa-c7bd-4772-96d6-a82d1c7a1731", name: "Ethical Hacker" },
-  { id: "660f29f2-dbea-4944-8c33-89d6762b18d6", name: "ISC2 Candidate" },
-  { id: "f154692d-7264-4a7c-bd76-131b5115d9f8", name: "Fortinet FortiGate 7.6 Operator" },
-  { id: "eb1e31aa-2fee-460a-a185-fb6dee6095f8", name: "Fortinet Certified Fundamentals Cybersecurity" },
   { id: "85f78c06-65a3-4820-b1da-9c82162f9d38", name: "Fortinet Certified Associate Cybersecurity" },
+  { id: "eb1e31aa-2fee-460a-a185-fb6dee6095f8", name: "Fortinet Certified Fundamentals Cybersecurity" },
+  { id: "f154692d-7264-4a7c-bd76-131b5115d9f8", name: "Fortinet FortiGate 7.6 Operator" },
   { id: "428ae2f4-5b6c-4885-9440-2893e868e112", name: "Fortinet NSE 3 Certified in Cybersecurity" },
   { id: "61247276-bb8f-4ef7-a34f-da450d06622e", name: "Fortinet NSE 2 Certified in Cybersecurity" },
   { id: "6bb466f7-52f0-4e82-a92d-b458d121e52d", name: "Fortinet NSE 1 Certified in Cybersecurity" },
+  { id: "dc843dfa-c7bd-4772-96d6-a82d1c7a1731", name: "Ethical Hacker" },
+  { id: "f44e2ed2-57f0-45df-8e94-340210e5411a", name: "Introduction to Cybersecurity" },
   { id: "fcc03a63-4588-4989-b2a2-31c97cac5c65", name: "Technical Introduction to Cybersecurity 3.0" },
   { id: "eff36975-13a0-4da2-b3ea-dca127c7b225", name: "Getting Started in Cybersecurity 3.0" },
   { id: "a0faba30-de9f-4626-80fb-c3264b6e5cdd", name: "Introduction to the Threat Landscape 3.0" },
@@ -432,10 +431,11 @@ export default function Portfolio() {
             </motion.div>
             {/* Insignias de Credly (widget oficial, auto-verificado) */}
             <div className="w-full flex justify-center">
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 mt-4 w-full max-w-5xl place-items-center">
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-4 gap-y-6 mt-4 w-full max-w-3xl place-items-center">
                 {credlyBadges.map((badge, index) => (
                   <motion.div
                     key={badge.id}
+                    className="w-[150px] h-[270px] rounded-lg overflow-hidden bg-white border border-green-400/30"
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6, delay: index * 0.05 }}
