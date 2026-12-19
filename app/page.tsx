@@ -132,7 +132,7 @@ export default function Portfolio() {
       location: "Corrientes, Argentina",
       period: "2022 – 2026",
       description:
-        "Ingeniería en Sistemas. Recibido como Ingeniero en Sistemas en diciembre de 2026.",
+        "Ingeniería en Sistemas de Información. Recibido en diciembre de 2026.",
       extra: true,
     },
   ]
@@ -290,7 +290,7 @@ export default function Portfolio() {
               animate={{ opacity: 1 }}
               transition={{ delay: 0.5, duration: 0.8 }}
             >
-              <div className="mb-2">{">"} Ingeniero en Sistemas</div>
+              <div className="mb-2">{">"} Ingeniero en Sistemas de Información</div>
               <div className="mb-2">{">"} DevOpSec</div>
               <div className="mb-2">{">"} Analista SOC</div>
               <div className="text-green-300">{">"} Analista de Ciberseguridad</div>
@@ -413,7 +413,7 @@ export default function Portfolio() {
                 </CardHeader>
                 <CardContent className="text-gray-300 flex flex-col items-center text-center">
                   <p className="mb-4 text-sm sm:text-base">
-                    Ingeniero en Sistemas orientado a la ciberseguridad y la optimización inteligente de procesos. Experto en integrar seguridad desde el diseño (Security by Design) utilizando marcos internacionales como NIST y OWASP. Cuento con una trayectoria híbrida en desarrollo de software y automatizaciones avanzadas con IA, transformando infraestructuras críticas en sistemas eficientes, seguros y escalables.
+                    Ingeniero en Sistemas de Información orientado a la ciberseguridad y la optimización inteligente de procesos. Experto en integrar seguridad desde el diseño (Security by Design) utilizando marcos internacionales como NIST y OWASP. Cuento con una trayectoria híbrida en desarrollo de software y automatizaciones avanzadas con IA, transformando infraestructuras críticas en sistemas eficientes, seguros y escalables.
                   </p>
                   <div className="flex flex-wrap gap-2 justify-center">
                     <Badge variant="outline" className="border-green-400 text-green-400 text-xs sm:text-sm">
